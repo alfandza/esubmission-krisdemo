@@ -39,6 +39,12 @@ export class ApprovalPage {
     readonly terminateInput: Locator;
     readonly terminateButton: Locator;
 
+    // Approve Request
+    readonly approveButton: Locator;
+    readonly approveInput: Locator;
+    readonly approveSubmitButton: Locator;
+    readonly approveNotification: Locator;
+
 
   constructor(page: Page) {
     this.page = page;
@@ -78,6 +84,12 @@ export class ApprovalPage {
     this.terminateRequestButton = page.locator('div.rejectbtn[style="display: block;"]');
     this.terminateInput = page.locator('div#nextStepInput textarea');
     this.terminateButton = page.locator('div.actionPost div').filter( {hasText : 'Terminate'} );
+
+    // Approve Request
+    this.approveButton = page.getByText('Approve', { exact: true })
+    this.approveInput = page.locator('#nextStepInput').getByRole('textbox')
+    this.approveSubmitButton = page.locator('section').getByText('Approve')
+    this.approveNotification = page.locator('div.succmessage')
 
   }
 
@@ -130,5 +142,19 @@ export class ApprovalPage {
     await this.terminateInput.fill(reasonTermination);
     await this.terminateButton.click();
   }
+
+  async selectSubmissionToApprove(name: string) {
+    await this.page.locator('div.item-text.item-text-title').filter( { hasText : name }).nth(0).click();
+  }
+
+  async approveSubmission(approveReason: string) {
+    await expect(this.approveButton).toBeVisible({timeout: 60000});
+    await this.approveButton.click();
+    await this.approveInput.fill(approveReason);
+    await this.approveSubmitButton.click();
+
+    await expect(this.approveNotification).toBeVisible( {timeout : 90000} )
+  }
+
 
 }

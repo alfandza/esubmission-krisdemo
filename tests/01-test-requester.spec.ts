@@ -18,7 +18,7 @@ test.describe('Requester Tests', () => {
         await approvalPage.initiateNewApprovalSubmission();
 
         await approvalPage.fillSubmissionDetails(
-            'Test Submission Title', 
+            'Test Submission Active Approval', 
             './assets/sample.pdf',
             './assets/sample.pdf',
             'For Approval',
@@ -33,7 +33,7 @@ test.describe('Requester Tests', () => {
         await approvalPage.initiateNewApprovalSubmission();
 
         await approvalPage.fillSubmissionDetails(
-            'Test Submission Title for Termination', 
+            'Test Submission Termination', 
             './assets/sample.pdf',
             './assets/sample.pdf',
             'For Approval',
